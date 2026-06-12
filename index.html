@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【重要】月例ミーティング日程変更のお知らせ</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            transition: background-color 1.2s ease-in-out;
+        }
+
+        /* 1画面目：ダミー画面（ミーティング通知） */
+        #dummy-screen {
+            display: block;
+            width: 90%;
+            max-width: 500px;
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #ff9900; /* 注意を引くオレンジ色 */
+        }
+        .notice-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #172b4d;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+        .notice-meta {
+            font-size: 0.85rem;
+            color: #6b778c;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .notice-body {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .btn-open {
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* 2画面目：誕生日サプライズ画面 */
+        #birthday-screen {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            padding: 20px;
+        }
+        .name-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #d48b00; /* ゴールドっぽい濃い黄色 */
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        .cheer-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff9900, #ffcc00, #ff6600);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        .message {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            color: #5c4b3a;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="dummy-screen">
+        <div class="notice-title">【重要】月例ミーティング日程変更のお知らせ</div>
+        <div class="notice-meta">更新日: 2026年6月19日 | 担当: 金指</div>
+        <div class="notice-body">
+            来週予定しておりました月例ミーティングですが、一部日程に大幅な変更がございます。<br>
+            恐れ入りますが、以下のボタンより修正済みのスケジュール案をご確認ください。
+        </div>
+        <button class="btn-open" onclick="revealSurprise()">スケジュールを確認する</button>
+    </div>
+
+    <div id="birthday-screen">
+        <div class="name-title">野崎さん</div>
+        <div class="cheer-title">🎂 お誕生日おめでとう 🎂</div>
+        <div class="message">
+            いつもありがとう！<br><br>
+            ドッキリでした（笑）<br>
+            今年もいい一年にしてね✨✨
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            // 背景色を明るいパステルイエローに変更
+            document.body.style.backgroundColor = "#fff9e6";
+
+            
